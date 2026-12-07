@@ -11,3 +11,5 @@ public/runtime/
 *.xlsx
 
 data/
+
+release/

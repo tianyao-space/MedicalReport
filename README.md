@@ -1,5 +1,25 @@
 # 愈见 · 个人医疗报告管理
 
+## macOS 本地 App
+
+已增加 Electron 桌面封装，内置 Chromium / Node 和本地 OCR 资源。打包产物位于 `release/愈见-darwin-arm64/愈见.app`，适用于 macOS 13 及以上的 Apple 芯片 Mac；双击打开即可，不需要另装 Node 或启动终端。尚未验证 Intel Mac，也未做 Developer ID 签名或 Apple 公证。
+
+```sh
+npm run desktop      # 构建并打开开发版桌面窗口
+npm run package:mac  # 生成当前芯片架构的 .app
+npm run test:desktop # 临时资料库中的真实 PDF 桌面验证
+```
+
+安装依赖后若 Electron 运行时尚未下载，可执行 `node node_modules/electron/install.js`。打包支持用 `ELECTRON_ZIP_DIR` 指向已下载的官方 Electron ZIP 目录。
+
+本机已安装到 `~/Applications/愈见.app`。首次安装脚本为 `node scripts/install-local-mac.mjs`：复制当前架构的打包产物和旧资料，不覆盖已安装的 App 或非空桌面资料库。此脚本仅用于自己的本机安装；发给朋友只需分享 `release/愈见-macOS-AppleSilicon.zip`，其中不含个人资料。
+
+桌面资料保存在 `~/Library/Application Support/YuJian/library/`，不在 App 安装包内。可从菜单“资料 → 在 Finder 中查看资料库”打开。退出 App 后复制整个资料库可备份原件和数据库。移动或替换 App 不会删除资料。
+
+首次从旧版迁移可用 `YUJIAN_IMPORT_DIR=/旧资料库路径` 启动 App：校验并复制所有记录及 PDF，只在目标资料库不存在时执行，保留旧目录；迁移后两份资料库独立，不互相同步。`YUJIAN_USER_DATA_DIR` 可指定独立测试目录。安装包采用白名单打包，不收录 `data/`、真实 PDF、`private/` 或源码仓库。
+
+桌面服务只监听 `127.0.0.1:47831`，需要 App 会话凭据；页面禁止外部网络请求及新窗口，关闭 App 自动关闭服务。固定地址用于保留指标偏好；若该端口被其他程序占用，会明确提示启动失败。
+
 当前版本已接通健康概览、关键指标趋势、报告列表与原件编辑：Vue 3 / TypeScript / Vite / Element Plus / PDF.js / PaddleOCR.js / SQLite。本机 Node 服务负责落盘保存，没有云 OCR，不向外部服务器上传报告。解析结果保留原件来源与识别提示，可随时对照原件编辑。
 
 ## 运行
