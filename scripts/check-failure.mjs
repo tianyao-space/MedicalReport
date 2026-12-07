@@ -1,0 +1,6 @@
+import {chromium} from 'playwright';
+const testUrl=process.env.TEST_URL;if(!testUrl)throw Error('TEST_URL must point to an isolated test instance');
+const storageInfo=await (await fetch(testUrl+'/api/local-storage/info')).json();if(!/^\/(?:private\/)?tmp\//.test(storageInfo.directory))throw Error('Browser tests require a temporary data directory');
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
+try{const page=await browser.newPage();await page.goto(testUrl);await page.waitForFunction(()=>![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='上传报告')?.disabled);await page.locator('input[type=file]').setInputFiles(process.cwd()+'/26.05.27.pdf');await page.getByRole('button',{name:'停止解析',exact:true}).click();await page.waitForFunction(()=>[...document.querySelectorAll('.file-card')].some(e=>e.textContent.includes('已取消')),{},{timeout:60000});
+await page.locator('input[type=file]').setInputFiles({name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('invalid pdf')});await page.waitForFunction(()=>[...document.querySelectorAll('.file-card')].some(e=>e.textContent.includes('失败')),{},{timeout:60000});console.log(JSON.stringify({cancelled:true,invalidPdfFailed:true}));}finally{await browser.close();}

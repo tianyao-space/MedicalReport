@@ -1,0 +1,8 @@
+import {chromium} from 'playwright';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const root=process.cwd(),model=process.env.OCR_MODEL??'v6',output=process.env.RESULT_DIR??root+'/private',browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
+try{const page=await browser.newPage();page.setDefaultTimeout(180000);const external=[];await page.route('**/*',r=>{const u=new URL(r.request().url());if(!['127.0.0.1','localhost'].includes(u.hostname)&&!['blob:','data:'].includes(u.protocol)){external.push(u.origin);return r.abort();}return r.continue();});await page.goto('http://127.0.0.1:5173');
+for(const name of ['肝功能(新3)+总钙Ca-1765876546428.pdf','26.05.27.pdf','26.04.29.pdf']){
+const bytes=[...await readFile(`${root}/${name}`)];const result=await page.evaluate(async({bytes,name,model})=>{const {processFile}=await import('/src/services/pipeline.ts');const file={id:crypto.randomUUID(),fileName:name,fileHash:'test',fileSize:bytes.length,pageCount:0,importedAt:new Date().toISOString(),status:'pending',pages:[],reports:[],warnings:[],elapsedMs:0,blob:new Blob([new Uint8Array(bytes)],{type:'application/pdf'}),edits:[]};await processFile(file,new AbortController().signal,()=>{},false,model);return {...file,blob:undefined};},{bytes,name,model});
+await mkdir(output,{recursive:true});await writeFile(`${output}/${name}.json`,JSON.stringify(result,null,2));console.log(JSON.stringify({file:name,status:result.status,pages:result.pages.length,indicators:result.reports.map(r=>r.indicators.length),warnings:result.warnings,elapsedMs:Math.round(result.elapsedMs),external}));
+}}finally{await browser.close();}

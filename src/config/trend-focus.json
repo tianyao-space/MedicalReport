@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "数据分析表.xlsx": {
+      "sha256": "3ee4c796546f783a356ae05c492a035eaaeb02ec5839d40ef2938ce4f789d91a"
+    },
+    "检查报告数据汇总.xlsx": {
+      "sha256": "a79490f4f83b1676bd648c69ec0d33b9a140826b70993746c64e57dea3f64ca7"
+    }
+  },
+  "defaultSelectionDescription": "第一份工作表 B2:Q2 的 16 项作为默认关注；汇总表明确的 81 个指标列作为可选范围。仅提取名称与来源，不导入历史检测值。",
+  "notes": [
+    "BNP!B3 中有 NT-proBNP 标记，不能作为 BNP 直接合并；本次不导入历史数值。",
+    "Sheet9 为文字检查记录，保留为记录参考，不强行作为折线图指标。",
+    "尿潜血和尿蛋白保留定性展示，不能把 neg/±/1+ 强制画成数值 0。"
+  ],
+  "indicators": [
+    {
+      "id": "wbc",
+      "group": "血常规",
+      "name": "白细胞计数",
+      "aliases": [
+        "白细胞计数",
+        "白细胞",
+        "WBC"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "I2",
+          "label": "白细胞"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "B1",
+          "label": "白细胞"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 7,
+      "excludeUnit": "%"
+    },
+    {
+      "id": "neut-pct",
+      "group": "血常规",
+      "name": "中性粒细胞百分比",
+      "aliases": [
+        "中性粒细胞百分比",
+        "中性粒%",
+        "嗜中性粒细胞百分比"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "C1",
+          "label": "中性粒%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "lymph-pct",
+      "group": "血常规",
+      "name": "淋巴细胞百分比",
+      "aliases": [
+        "淋巴细胞百分比",
+        "淋巴%"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "D1",
+          "label": "淋巴%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "mono-pct",
+      "group": "血常规",
+      "name": "单核细胞百分比",
+      "aliases": [
+        "单核细胞百分比",
+        "单核%"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "E1",
+          "label": "单核%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "eos-pct",
+      "group": "血常规",
+      "name": "嗜酸性粒细胞百分比",
+      "aliases": [
+        "嗜酸性粒细胞百分比",
+        "嗜酸%"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "F1",
+          "label": "嗜酸%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "baso-pct",
+      "group": "血常规",
+      "name": "嗜碱性粒细胞百分比",
+      "aliases": [
+        "嗜碱性粒细胞百分比",
+        "嗜碱%"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "G1",
+          "label": "嗜碱%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "neut-abs",
+      "group": "血常规",
+      "name": "中性粒细胞绝对值",
+      "aliases": [
+        "中性粒细胞绝对值",
+        "中性粒#",
+        "嗜中性粒细胞绝对值",
+        "中性粒细胞"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "M2",
+          "label": "中性粒细胞"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "H1",
+          "label": "中性粒#"
+        }
+      ],
+      "kind": "numeric",
+      "ambiguousAliases": [
+        "中性粒细胞"
+      ],
+      "primaryOrder": 11,
+      "excludeUnit": "%"
+    },
+    {
+      "id": "lymph-abs",
+      "group": "血常规",
+      "name": "淋巴细胞绝对值",
+      "aliases": [
+        "淋巴细胞绝对值",
+        "淋巴#",
+        "淋巴细胞"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "N2",
+          "label": "淋巴细胞"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "I1",
+          "label": "淋巴#"
+        }
+      ],
+      "kind": "numeric",
+      "ambiguousAliases": [
+        "淋巴细胞"
+      ],
+      "primaryOrder": 12,
+      "excludeUnit": "%"
+    },
+    {
+      "id": "mono-abs",
+      "group": "血常规",
+      "name": "单核细胞绝对值",
+      "aliases": [
+        "单核细胞绝对值",
+        "单核#"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "J1",
+          "label": "单核#"
+        }
+      ],
+      "kind": "numeric",
+      "excludeUnit": "%"
+    },
+    {
+      "id": "eos-abs",
+      "group": "血常规",
+      "name": "嗜酸性粒细胞绝对值",
+      "aliases": [
+        "嗜酸性粒细胞绝对值",
+        "嗜酸#"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "K1",
+          "label": "嗜酸#"
+        }
+      ],
+      "kind": "numeric",
+      "excludeUnit": "%"
+    },
+    {
+      "id": "baso-abs",
+      "group": "血常规",
+      "name": "嗜碱性粒细胞绝对值",
+      "aliases": [
+        "嗜碱性粒细胞绝对值",
+        "嗜碱#"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "L1",
+          "label": "嗜碱#"
+        }
+      ],
+      "kind": "numeric",
+      "excludeUnit": "%"
+    },
+    {
+      "id": "rbc",
+      "group": "血常规",
+      "name": "红细胞计数",
+      "aliases": [
+        "红细胞计数",
+        "红细胞",
+        "RBC"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "J2",
+          "label": "红细胞"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "M1",
+          "label": "红细胞"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 8,
+      "excludeUnit": "%"
+    },
+    {
+      "id": "hgb",
+      "group": "血常规",
+      "name": "血红蛋白",
+      "aliases": [
+        "血红蛋白",
+        "HGB",
+        "Hb"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "K2",
+          "label": "血红蛋白"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "N1",
+          "label": "血红蛋白"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 9
+    },
+    {
+      "id": "hct",
+      "group": "血常规",
+      "name": "红细胞压积",
+      "aliases": [
+        "红细胞压积",
+        "HCT"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "O1",
+          "label": "红细胞压积"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "mcv",
+      "group": "血常规",
+      "name": "平均红细胞体积",
+      "aliases": [
+        "平均红细胞体积",
+        "MCV"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "P1",
+          "label": "MCV"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "mch",
+      "group": "血常规",
+      "name": "平均血红蛋白量",
+      "aliases": [
+        "平均血红蛋白量",
+        "MCH",
+        "平均红细胞血红蛋白量"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "Q1",
+          "label": "MCH"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "mchc",
+      "group": "血常规",
+      "name": "平均血红蛋白浓度",
+      "aliases": [
+        "平均血红蛋白浓度",
+        "MCHC",
+        "平均红细胞血红蛋白浓度"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "R1",
+          "label": "MCHC"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "rdw-cv",
+      "group": "血常规",
+      "name": "红细胞分布宽度CV",
+      "aliases": [
+        "红细胞分布宽度CV",
+        "RDW-CV"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "S1",
+          "label": "RDW-CV"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "plt",
+      "group": "血常规",
+      "name": "血小板计数",
+      "aliases": [
+        "血小板计数",
+        "血小板",
+        "PLT"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "L2",
+          "label": "血小板"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "T1",
+          "label": "血小板"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 10,
+      "excludeUnit": "%"
+    },
+    {
+      "id": "crp",
+      "group": "血常规",
+      "name": "C反应蛋白",
+      "aliases": [
+        "C反应蛋白",
+        "CRP"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "H2",
+          "label": "C反应蛋白"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "血常规数据",
+          "cell": "U1",
+          "label": "CRP"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 6
+    },
+    {
+      "id": "ep-alb",
+      "group": "蛋白电泳",
+      "name": "清蛋白百分比",
+      "aliases": [
+        "清蛋白百分比",
+        "清蛋白%",
+        "清蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "B1",
+          "label": "清蛋白%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "ep-a1",
+      "group": "蛋白电泳",
+      "name": "α1球蛋白百分比",
+      "aliases": [
+        "α1球蛋白百分比",
+        "α1%",
+        "α1球蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "C1",
+          "label": "α1%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "ep-a2",
+      "group": "蛋白电泳",
+      "name": "α2球蛋白百分比",
+      "aliases": [
+        "α2球蛋白百分比",
+        "α2%",
+        "α2球蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "D1",
+          "label": "α2%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "ep-b1",
+      "group": "蛋白电泳",
+      "name": "β1球蛋白百分比",
+      "aliases": [
+        "β1球蛋白百分比",
+        "β1%",
+        "β1球蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "E1",
+          "label": "β1%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "ep-b2",
+      "group": "蛋白电泳",
+      "name": "β2球蛋白百分比",
+      "aliases": [
+        "β2球蛋白百分比",
+        "β2%",
+        "β2球蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "F1",
+          "label": "β2%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "ep-gamma",
+      "group": "蛋白电泳",
+      "name": "γ球蛋白百分比",
+      "aliases": [
+        "γ球蛋白百分比",
+        "γ%",
+        "γ球蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "G1",
+          "label": "γ%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "m-pct",
+      "group": "蛋白电泳",
+      "name": "M蛋白百分比",
+      "aliases": [
+        "M蛋白百分比",
+        "M蛋白%",
+        "M蛋白(%)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "H1",
+          "label": "M蛋白%"
+        }
+      ],
+      "kind": "numeric",
+      "percentage": true
+    },
+    {
+      "id": "m-mass",
+      "group": "蛋白电泳",
+      "name": "M蛋白浓度",
+      "aliases": [
+        "M蛋白浓度",
+        "M蛋白",
+        "M蛋白(g/L)"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "F2",
+          "label": "M蛋白浓度"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "蛋白电泳",
+          "cell": "I1",
+          "label": "M蛋白(g/L)"
+        }
+      ],
+      "kind": "numeric",
+      "excludeUnit": "%",
+      "primaryOrder": 4
+    },
+    {
+      "id": "free-kappa",
+      "group": "游离轻链",
+      "name": "血清游离κ轻链",
+      "aliases": [
+        "血清游离κ轻链",
+        "血清游离K轻链",
+        "血清游离K轻链(mg/L)",
+        "血游离KAP轻链",
+        "血游离KAP轻链mg/L"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "B2",
+          "label": "血游离KAP轻链mg/L"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "游离轻链",
+          "cell": "B1",
+          "label": "血清游离K轻链(mg/L)"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 0
+    },
+    {
+      "id": "free-lambda",
+      "group": "游离轻链",
+      "name": "血清游离λ轻链",
+      "aliases": [
+        "血清游离λ轻链",
+        "血清游离λ轻链(mg/L)",
+        "血游离LAM轻链",
+        "血游离LAM轻链mg/L"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "C2",
+          "label": "血游离LAM轻链mg/L"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "游离轻链",
+          "cell": "C1",
+          "label": "血清游离λ轻链(mg/L)"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 1
+    },
+    {
+      "id": "free-ratio",
+      "group": "游离轻链",
+      "name": "游离κ/λ比值",
+      "aliases": [
+        "游离κ/λ比值",
+        "κ/λ",
+        "K/λ比值",
+        "κ/λ比值",
+        "K/λ"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "D2",
+          "label": "κ/λ"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "游离轻链",
+          "cell": "D1",
+          "label": "K/λ比值"
+        }
+      ],
+      "kind": "numeric",
+      "contextTokens": [
+        "游离"
+      ],
+      "primaryOrder": 2
+    },
+    {
+      "id": "free-diff",
+      "group": "游离轻链",
+      "name": "游离κ-λ绝对值",
+      "aliases": [
+        "游离κ-λ绝对值",
+        "κ-λ绝对值",
+        "K-λ绝对值"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "游离轻链",
+          "cell": "E1",
+          "label": "K-λ绝对值"
+        }
+      ],
+      "kind": "numeric",
+      "contextTokens": [
+        "游离"
+      ]
+    },
+    {
+      "id": "bnp",
+      "group": "BNP",
+      "name": "B型钠尿肽",
+      "aliases": [
+        "B型钠尿肽",
+        "BNP",
+        "B型钠尿肽(pg/mL)"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "Q2",
+          "label": "B型钠尿肽"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "BNP",
+          "cell": "B1",
+          "label": "B型钠尿肽(pg/mL)"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 15
+    },
+    {
+      "id": "fdp",
+      "group": "凝血",
+      "name": "纤维蛋白(原)降解物",
+      "aliases": [
+        "纤维蛋白(原)降解物",
+        "FDP",
+        "FDP(mg/L)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "B1",
+          "label": "FDP(mg/L)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "ddimer",
+      "group": "凝血",
+      "name": "D-二聚体",
+      "aliases": [
+        "D-二聚体",
+        "D-D二聚体",
+        "D-二聚体(DDU mg/L)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "C1",
+          "label": "D-二聚体(DDU mg/L)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "tt",
+      "group": "凝血",
+      "name": "凝血酶时间",
+      "aliases": [
+        "凝血酶时间",
+        "凝血酶时间(秒)",
+        "TT"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "D1",
+          "label": "凝血酶时间(秒)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "pt",
+      "group": "凝血",
+      "name": "凝血酶原时间",
+      "aliases": [
+        "凝血酶原时间",
+        "凝血酶原时间(秒)",
+        "PT"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "E1",
+          "label": "凝血酶原时间(秒)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "inr",
+      "group": "凝血",
+      "name": "国际标准化比率",
+      "aliases": [
+        "国际标准化比率",
+        "INR"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "F1",
+          "label": "INR"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "fibrinogen",
+      "group": "凝血",
+      "name": "纤维蛋白原",
+      "aliases": [
+        "纤维蛋白原",
+        "纤维蛋白原(g/L)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "G1",
+          "label": "纤维蛋白原(g/L)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "aptt",
+      "group": "凝血",
+      "name": "部分凝血活酶时间",
+      "aliases": [
+        "部分凝血活酶时间",
+        "APTT",
+        "APTT(秒)",
+        "活化部分凝血活酶时间"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "出凝血数据",
+          "cell": "H1",
+          "label": "APTT(秒)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "tbil",
+      "group": "肝肾与电解质",
+      "name": "总胆红素",
+      "aliases": [
+        "总胆红素"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "B1",
+          "label": "总胆红素"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "dbil",
+      "group": "肝肾与电解质",
+      "name": "直接胆红素",
+      "aliases": [
+        "直接胆红素"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "C1",
+          "label": "直接胆红素"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "alt",
+      "group": "肝肾与电解质",
+      "name": "丙氨酸氨基转移酶",
+      "aliases": [
+        "丙氨酸氨基转移酶",
+        "ALT"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "D1",
+          "label": "ALT"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "ast",
+      "group": "肝肾与电解质",
+      "name": "天门冬氨酸氨基转移酶",
+      "aliases": [
+        "天门冬氨酸氨基转移酶",
+        "AST"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "E1",
+          "label": "AST"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "alp",
+      "group": "肝肾与电解质",
+      "name": "碱性磷酸酶",
+      "aliases": [
+        "碱性磷酸酶",
+        "ALP"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "F1",
+          "label": "ALP"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "ggt",
+      "group": "肝肾与电解质",
+      "name": "γ-谷氨酰转肽酶",
+      "aliases": [
+        "γ-谷氨酰转肽酶",
+        "GGT"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "G1",
+          "label": "GGT"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "tba",
+      "group": "肝肾与电解质",
+      "name": "总胆汁酸",
+      "aliases": [
+        "总胆汁酸"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "H1",
+          "label": "总胆汁酸"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "tp",
+      "group": "肝肾与电解质",
+      "name": "总蛋白",
+      "aliases": [
+        "总蛋白",
+        "TP"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "I1",
+          "label": "总蛋白"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "alb",
+      "group": "肝肾与电解质",
+      "name": "白蛋白",
+      "aliases": [
+        "白蛋白",
+        "ALB",
+        "血清白蛋白"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "J1",
+          "label": "白蛋白"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "glob",
+      "group": "肝肾与电解质",
+      "name": "球蛋白",
+      "aliases": [
+        "球蛋白",
+        "GLB"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "G2",
+          "label": "球蛋白"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "K1",
+          "label": "球蛋白"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 5
+    },
+    {
+      "id": "ag",
+      "group": "肝肾与电解质",
+      "name": "白球比例",
+      "aliases": [
+        "白球比例",
+        "白球比",
+        "A:G"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "L1",
+          "label": "白球比"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "pa",
+      "group": "肝肾与电解质",
+      "name": "前白蛋白",
+      "aliases": [
+        "前白蛋白",
+        "PA"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "M1",
+          "label": "前白蛋白"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "ldh",
+      "group": "肝肾与电解质",
+      "name": "乳酸脱氢酶",
+      "aliases": [
+        "乳酸脱氢酶",
+        "LDH"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "N1",
+          "label": "LDH"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "potassium",
+      "group": "肝肾与电解质",
+      "name": "钾",
+      "aliases": [
+        "钾",
+        "K"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "O1",
+          "label": "钾"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "sodium",
+      "group": "肝肾与电解质",
+      "name": "钠",
+      "aliases": [
+        "钠",
+        "Na"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "P1",
+          "label": "钠"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "chloride",
+      "group": "肝肾与电解质",
+      "name": "氯",
+      "aliases": [
+        "氯",
+        "Cl"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "Q1",
+          "label": "氯"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "calcium",
+      "group": "肝肾与电解质",
+      "name": "钙",
+      "aliases": [
+        "钙",
+        "Ca"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "R1",
+          "label": "钙"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "phosphate",
+      "group": "肝肾与电解质",
+      "name": "磷",
+      "aliases": [
+        "磷",
+        "P"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "S1",
+          "label": "磷"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "magnesium",
+      "group": "肝肾与电解质",
+      "name": "镁",
+      "aliases": [
+        "镁",
+        "Mg"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "T1",
+          "label": "镁"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "creatinine",
+      "group": "肝肾与电解质",
+      "name": "肌酐",
+      "aliases": [
+        "肌酐",
+        "CREA",
+        "Cr"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "P2",
+          "label": "肌酐"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "U1",
+          "label": "肌酐"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 14
+    },
+    {
+      "id": "urea",
+      "group": "肝肾与电解质",
+      "name": "尿素",
+      "aliases": [
+        "尿素",
+        "UREA"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "V1",
+          "label": "尿素"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "uric-acid",
+      "group": "肝肾与电解质",
+      "name": "尿酸",
+      "aliases": [
+        "尿酸",
+        "UA"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "O2",
+          "label": "尿酸"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "W1",
+          "label": "尿酸"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 13
+    },
+    {
+      "id": "egfr",
+      "group": "肝肾与电解质",
+      "name": "eGFR",
+      "aliases": [
+        "eGFR",
+        "eGFR-EPI Cr",
+        "eGFR-MDRD",
+        "eGFR-EPI"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肝肾电解质",
+          "cell": "X1",
+          "label": "eGFR"
+        }
+      ],
+      "kind": "numeric",
+      "splitByOriginalName": true
+    },
+    {
+      "id": "tni",
+      "group": "心肌标志物",
+      "name": "肌钙蛋白I",
+      "aliases": [
+        "肌钙蛋白I",
+        "肌钙蛋白I(ng/ml)",
+        "TnI"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "肌钙蛋白",
+          "cell": "B1",
+          "label": "肌钙蛋白I(ng/ml)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "igg",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "免疫球蛋白G",
+      "aliases": [
+        "免疫球蛋白G",
+        "IgG"
+      ],
+      "defaultSelected": true,
+      "sources": [
+        {
+          "file": "数据分析表.xlsx",
+          "sheet": "检查数据",
+          "cell": "E2",
+          "label": "IgG"
+        },
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "B1",
+          "label": "免疫球蛋白G"
+        }
+      ],
+      "kind": "numeric",
+      "primaryOrder": 3
+    },
+    {
+      "id": "iga",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "免疫球蛋白A",
+      "aliases": [
+        "免疫球蛋白A",
+        "IgA"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "C1",
+          "label": "免疫球蛋白A"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "igm",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "免疫球蛋白M",
+      "aliases": [
+        "免疫球蛋白M",
+        "IgM"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "D1",
+          "label": "免疫球蛋白M"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "total-kappa",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "普通κ轻链",
+      "aliases": [
+        "普通κ轻链",
+        "血kappa轻链",
+        "血kap链",
+        "血κ轻链"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "E1",
+          "label": "血kappa轻链"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "total-lambda",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "普通λ轻链",
+      "aliases": [
+        "普通λ轻链",
+        "血lambda轻链",
+        "血液lam链",
+        "血λ轻链"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "F1",
+          "label": "血lambda轻链"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "total-ratio",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "普通κ/λ比值",
+      "aliases": [
+        "普通κ/λ比值",
+        "kap:lam比值",
+        "血Kap:Lam"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "G1",
+          "label": "kap:lam比值"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "beta2mg",
+      "group": "免疫球蛋白与普通轻链",
+      "name": "β2-微球蛋白",
+      "aliases": [
+        "β2-微球蛋白",
+        "β2微球蛋白"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "免疫球蛋白轻链",
+          "cell": "H1",
+          "label": "β2-微球蛋白"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-volume",
+      "group": "尿液检查",
+      "name": "尿量",
+      "aliases": [
+        "尿量",
+        "尿量(ml)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "B1",
+          "label": "尿量(ml)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-protein-24h",
+      "group": "尿液检查",
+      "name": "24h尿总蛋白",
+      "aliases": [
+        "24h尿总蛋白",
+        "24h尿总蛋白(mg/24h)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "C1",
+          "label": "24h尿总蛋白(mg/24h)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-alb-24h",
+      "group": "尿液检查",
+      "name": "24h尿微量白蛋白",
+      "aliases": [
+        "24h尿微量白蛋白",
+        "24h尿微量白蛋白(mg/24h)"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "D1",
+          "label": "24h尿微量白蛋白(mg/24h)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-sg",
+      "group": "尿液检查",
+      "name": "尿比重",
+      "aliases": [
+        "尿比重"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "E1",
+          "label": "尿比重"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-ph",
+      "group": "尿液检查",
+      "name": "尿pH",
+      "aliases": [
+        "尿pH"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "F1",
+          "label": "尿pH"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-blood",
+      "group": "尿液检查",
+      "name": "尿潜血",
+      "aliases": [
+        "尿潜血"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "G1",
+          "label": "尿潜血"
+        }
+      ],
+      "kind": "qualitative"
+    },
+    {
+      "id": "urine-protein",
+      "group": "尿液检查",
+      "name": "尿蛋白",
+      "aliases": [
+        "尿蛋白"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "H1",
+          "label": "尿蛋白"
+        }
+      ],
+      "kind": "qualitative"
+    },
+    {
+      "id": "urine-rbc",
+      "group": "尿液检查",
+      "name": "尿镜检红细胞",
+      "aliases": [
+        "尿镜检红细胞",
+        "镜检红细胞(/HP)",
+        "镜检红细胞"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "I1",
+          "label": "镜检红细胞(/HP)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-kappa",
+      "group": "尿液检查",
+      "name": "尿κ轻链",
+      "aliases": [
+        "尿κ轻链",
+        "尿kappa轻链(mg/L)",
+        "尿kappa轻链"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "J1",
+          "label": "尿kappa轻链(mg/L)"
+        }
+      ],
+      "kind": "numeric"
+    },
+    {
+      "id": "urine-lambda",
+      "group": "尿液检查",
+      "name": "尿λ轻链",
+      "aliases": [
+        "尿λ轻链",
+        "尿lambda轻链(mg/L)",
+        "尿lambda轻链"
+      ],
+      "defaultSelected": false,
+      "sources": [
+        {
+          "file": "检查报告数据汇总.xlsx",
+          "sheet": "尿液检查",
+          "cell": "K1",
+          "label": "尿lambda轻链(mg/L)"
+        }
+      ],
+      "kind": "numeric"
+    }
+  ]
+}

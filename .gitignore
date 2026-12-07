@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.pdf
+samples/
+private/
+playwright-report/
+test-results/
+public/models/*.tar
+.DS_Store
+public/runtime/
+*.xlsx
+
+data/

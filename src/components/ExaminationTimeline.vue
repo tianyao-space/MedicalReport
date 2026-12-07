@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import {computed,ref} from 'vue';
+import type {FileRecord} from '../services/types';
+import {groupExaminations,type ExaminationEntry} from '../services/examination-timeline';
+import AppIcon from './AppIcon.vue';
+const props=defineProps<{files:FileRecord[];selectedKey:string;ready:boolean;busy:boolean}>();
+const emit=defineEmits<{select:[entry:ExaminationEntry];upload:[]}>();
+const groups=computed(()=>groupExaminations(props.files)),collapsed=ref<string[]>([]);
+function toggle(key:string){collapsed.value=collapsed.value.includes(key)?collapsed.value.filter(k=>k!==key):[...collapsed.value,key];}
+</script>
+<template><aside class="examination-sidebar" aria-label="按检查日期浏览"><div class="timeline-heading"><h2>检查明细</h2><span>{{files.reduce((n,f)=>n+f.reports.length,0)}} 份检查</span></div><div class="timeline-scroll"><p v-if="!ready" class="timeline-empty">正在读取本地报告…</p><div v-else-if="!groups.length" class="timeline-empty"><AppIcon name="reports" :size="27"/><p>上传报告后<br>按检查日期自动整理</p><button :disabled="busy" @click="emit('upload')">上传 PDF</button></div><section v-for="group in groups" :key="group.key" class="examination-date-group" :data-date="group.key"><button class="date-group-toggle" :aria-expanded="!collapsed.includes(group.key)" @click="toggle(group.key)"><span><AppIcon name="chevron" :size="13" :class="{expanded:!collapsed.includes(group.key)}"/>{{group.label}}</span><b>{{group.entries.length}}</b></button><div v-if="!collapsed.includes(group.key)"><button v-for="entry in group.entries" :key="entry.key" class="examination-entry" :class="{active:entry.key===selectedKey}" :data-examination="entry.key" :aria-current="entry.key===selectedKey?'true':undefined" :title="entry.title+' · '+entry.fileName" @click="emit('select',entry)"><span class="exam-dot" :class="{abnormal:entry.abnormalCount>0}" :aria-label="entry.abnormalCount?'含原报告异常标记':'检查记录'"/><span class="exam-entry-text"><strong>{{entry.title}}</strong><small>{{entry.reportId?'第 '+entry.pageIndexes.map(p=>p+1).join('、')+' 页 · '+entry.indicatorCount+' 项':entry.status==='processing'?'正在解析…':'尚未完成解析'}}</small></span></button></div></section></div><div class="timeline-footnote"><AppIcon name="shield" :size="14"/>按报告检查日期整理 · 本地保存</div></aside></template>
